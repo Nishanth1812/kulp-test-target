@@ -7,10 +7,10 @@ UNITS = {"h": 3600, "m": 60, "s": 1}
 
 def parse_duration(text: str) -> int:
     """The number of seconds in `text`, such as "1h30m"."""
-    parts = re.findall(r"(\d+)([hms])", text)
-    if not parts or "".join(number + unit for number, unit in parts) != text:
+    number, unit = text[:-1], text[-1:]
+    if not number or unit not in UNITS:
         raise ValueError(f"not a duration: {text!r}")
-    return sum(int(number) * UNITS[unit] for number, unit in parts)
+    return int(number) * UNITS[unit]
 
 
 def format_duration(seconds: int) -> str:
